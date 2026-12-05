@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "petrolytx-dca"
+version = "0.1.0"
+description = "Zero-dependency Arps, Modified Hyperbolic, Duong, and SPEE/ARIES decline curve analysis and well PV10 routines."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [{ name = "Petrolytx", email = "support@petrolytx.com" }]
+keywords = [
+    "oil-and-gas",
+    "petroleum-engineering",
+    "decline-curve-analysis",
+    "arps",
+    "duong",
+    "aries",
+    "reservoir-engineering",
+    "pv10",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://petrolytx.com"
+Calculator = "https://petrolytx.com/tools/decline-curve-calculator"
+Repository = "https://github.com/elliot-rosen/petrolytx-dca"
+
+[tool.setuptools.packages.find]
+where = ["src"]
