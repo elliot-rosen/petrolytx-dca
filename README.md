@@ -10,8 +10,8 @@ Zero-dependency MIT-licensed Python routines for Arps (exponential, hyperbolic, 
 
 - `aries_secant_to_nominal_monthly(di_annual, b)`: exact SPEE secant-effective-to-nominal monthly conversion (`arps_rate(qi, di, b, 12.0) == qi * (1.0 - de_annual)`)
 - `nominal_monthly_to_aries_secant(di_monthly, b)`: exact inverse conversion to annual secant effective decline
-- `arps_rate(qi, di, b, t)` and `modified_hyperbolic_rate(qi, di, b, d_min, t)`
-- `switch_time(di, b, d_min)`: month when hyperbolic instantaneous decline reaches terminal `d_min`
+- `arps_rate(qi, di, b, t)` and `modified_hyperbolic_rate(qi, di, b, d_min, t)` (`d_min <= 0` means no terminal decline: the rate stays hyperbolic)
+- `switch_time(di, b, d_min)`: month when hyperbolic instantaneous decline reaches terminal `d_min` (`math.inf` when `d_min <= 0`)
 - `calculate_eur(qi, di, b, q_min, max_months, d_min)`: discrete monthly EUR and producing life to economic limit
 - `duong_rate(q1, a, m, t)`: Duong (2011) unconventional shale decline rate
 - `calculate_well_pv10(...)`: single-well monthly cash flow, EUR, PV10 net of CAPEX, and payout months

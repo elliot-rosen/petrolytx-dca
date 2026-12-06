@@ -48,8 +48,13 @@ def arps_rate(qi: float, di: float, b: float, t: float) -> float:
 
 
 def switch_time(di: float, b: float, d_min: float) -> float:
-    """Month when instantaneous hyperbolic decline reaches terminal exponential decline d_min."""
-    if b <= 0.0 or di <= d_min or d_min <= 0.0:
+    """Month when instantaneous hyperbolic decline reaches terminal exponential decline d_min.
+
+    Returns math.inf when d_min <= 0 (no terminal decline: the curve never switches).
+    """
+    if d_min <= 0.0:
+        return math.inf
+    if b <= 0.0 or di <= d_min:
         return 0.0
     return (di / d_min - 1.0) / (b * di)
 
@@ -57,8 +62,13 @@ def switch_time(di: float, b: float, d_min: float) -> float:
 def modified_hyperbolic_rate(
     qi: float, di: float, b: float, d_min: float, t: float
 ) -> float:
-    """Modified hyperbolic rate switching to terminal exponential decline d_min (monthly nominal)."""
-    if b <= 0.0 or di <= d_min or d_min <= 0.0:
+    """Modified hyperbolic rate switching to terminal exponential decline d_min (monthly nominal).
+
+    d_min <= 0 means no terminal decline, so the rate stays on the plain Arps hyperbolic curve.
+    """
+    if d_min <= 0.0:
+        return arps_rate(qi, di, b, t)
+    if b <= 0.0 or di <= d_min:
         return arps_rate(qi, di, 0.0, t)
     t_sw = switch_time(di, b, d_min)
     if t <= t_sw:

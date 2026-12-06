@@ -1,3 +1,4 @@
+import math
 import unittest
 
 from petrolytx_dca import (
@@ -21,6 +22,20 @@ class TestPetrolytxDca(unittest.TestCase):
                 self.assertAlmostEqual(q12, 1000.0 * (1.0 - annual_pct / 100.0), places=5)
                 de_back = nominal_monthly_to_aries_secant(di, b)
                 self.assertAlmostEqual(de_back, annual_pct / 100.0, places=6)
+
+    def test_modified_hyperbolic_without_terminal_decline_is_pure_hyperbolic(self) -> None:
+        # d_min = 0 means no terminal decline: the curve must stay hyperbolic, not turn exponential.
+        q = modified_hyperbolic_rate(1000.0, 0.15, 1.2, 0.0, 24.0)
+        self.assertAlmostEqual(q, arps_rate(1000.0, 0.15, 1.2, 24.0), places=9)
+        self.assertAlmostEqual(q, 248.36, places=2)
+        # A vanishing terminal decline converges to the same answer.
+        self.assertAlmostEqual(modified_hyperbolic_rate(1000.0, 0.15, 1.2, 1e-12, 24.0), q, places=6)
+        # Negative input is treated like no terminal decline, never as exponential decline.
+        self.assertAlmostEqual(modified_hyperbolic_rate(1000.0, 0.15, 1.2, -0.01, 24.0), q, places=9)
+
+    def test_switch_time_is_infinite_without_terminal_decline(self) -> None:
+        self.assertEqual(switch_time(0.15, 1.2, 0.0), math.inf)
+        self.assertEqual(switch_time(0.15, 1.2, -0.01), math.inf)
 
     def test_modified_hyperbolic_continuity_at_switch_time(self) -> None:
         di = aries_secant_to_nominal_monthly(70.0, 1.1)
